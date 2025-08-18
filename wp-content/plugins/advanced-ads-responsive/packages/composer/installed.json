@@ -1,0 +1,56 @@
+{
+    "packages": [
+        {
+            "name": "advanced-ads/updater",
+            "version": "dev-main",
+            "version_normalized": "dev-main",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/advanced-ads/updater.git",
+                "reference": "98bf27b3c1a151b1d94e4a633d8add00b2030527"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/advanced-ads/updater/zipball/98bf27b3c1a151b1d94e4a633d8add00b2030527",
+                "reference": "98bf27b3c1a151b1d94e4a633d8add00b2030527",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=7.2"
+            },
+            "require-dev": {
+                "phpcompatibility/phpcompatibility-wp": "*",
+                "wp-coding-standards/wpcs": "^3.0.0"
+            },
+            "time": "2024-11-27T06:57:33+00:00",
+            "default-branch": true,
+            "type": "library",
+            "installation-source": "dist",
+            "autoload": {
+                "classmap": [
+                    "src/"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-3.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Advanced Ads",
+                    "email": "info@wpadvancedads.com",
+                    "homepage": "https://wpadvancedads.com"
+                }
+            ],
+            "description": "The advanced ads addon updater",
+            "homepage": "https://wpadvancedads.com/",
+            "support": {
+                "issues": "https://github.com/advanced-ads/updater/issues",
+                "source": "https://github.com/advanced-ads/updater/tree/main"
+            },
+            "install-path": "../advanced-ads/updater"
+        }
+    ],
+    "dev": false,
+    "dev-package-names": []
+}

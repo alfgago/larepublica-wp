@@ -1,0 +1,63 @@
+# BEGIN WordPress
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	RewriteBase /
+	RewriteRule ^index\.php$ - [L]
+	RewriteCond %{REQUEST_FILENAME} !-f
+	RewriteCond %{REQUEST_FILENAME} !-d
+	RewriteRule . /index.php [L]
+</IfModule>
+# END WordPress
+
+# BEGIN PHP Settings
+<IfModule mod_php.c>
+	php_value max_execution_time 900
+	php_value max_input_vars 5000
+	php_value max_input_time 250
+</IfModule>
+# END PHP Settings
+
+# BEGIN Security Settings
+<Files wp-config.php>
+	Order Deny,Allow
+	Deny from all
+</Files>
+
+<Files .htaccess>
+	Order Allow,Deny
+	Deny from all
+</Files>
+
+<IfModule mod_headers.c>
+	Header set X-Content-Type-Options "nosniff"
+	Header set X-XSS-Protection "1; mode=block"
+	Header set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+	Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:;"
+</IfModule>
+# END Security Settings
+
+# BEGIN Caching
+<IfModule mod_expires.c>
+	ExpiresActive On
+	ExpiresByType image/jpg "access 1 year"
+	ExpiresByType image/jpeg "access 1 year"
+	ExpiresByType image/gif "access 1 year"
+	ExpiresByType image/png "access 1 year"
+	ExpiresByType text/css "access 1 month"
+	ExpiresByType text/javascript "access 1 month"
+	ExpiresByType application/javascript "access 1 month"
+	ExpiresByType application/x-javascript "access 1 month"
+	ExpiresByType text/html "access 1 week"
+	ExpiresByType application/xhtml+xml "access 1 week"
+</IfModule>
+# END Caching
+
+# BEGIN Compression
+<IfModule mod_deflate.c>
+	AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/x-javascript
+	BrowserMatch ^Mozilla/4 gzip-only-text/html
+	BrowserMatch ^Mozilla/4\.0[678] no-gzip
+	BrowserMatch \bMSIE !no-gzip !gzip-only-text/html
+	Header append Vary User-Agent
+</IfModule>
+# END Compression

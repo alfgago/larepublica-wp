@@ -1,0 +1,37 @@
+# WordPress core files (optional: usually don’t version these)
+wp-admin/
+wp-includes/
+
+# Ignore sensitive config
+wp-config.php
+
+# Ignore uploaded media
+wp-content/uploads/
+wp-content/webp-express/
+
+# Ignore common cache/log/temp files
+wp-content/cache/
+wp-content/backups/
+wp-content/upgrade/
+wp-content/advanced-cache.php
+wp-content/object-cache.php
+wp-content/debug.log
+
+# Ignore node and composer dependencies if present
+node_modules/
+vendor/
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# SASS / build artifacts
+*.sass-cache
+*.map
+*.tmp
+*.swp

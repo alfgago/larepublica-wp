@@ -1,0 +1,617 @@
+# Copyright (C) 2025 Advanced Ads GmbH
+# This file is distributed under the GPL-2.0+.
+msgid ""
+msgstr ""
+"Project-Id-Version: Advanced Ads – Google Ad Manager Integration 3.0.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/advanced-ads-gam\n"
+"Last-Translator: Thomas Maier <post@webzunft.de>\n"
+"Language-Team: webgilde <support@wpadvancedads.com>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2025-04-09T04:50:40+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.11.0\n"
+"X-Domain: advanced-ads-gam\n"
+
+#. Plugin Name of the plugin
+#: advanced-ads-gam.php
+#: includes/class-bootstrap.php:71
+#: includes/class-bootstrap.php:78
+msgid "Advanced Ads – Google Ad Manager Integration"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: advanced-ads-gam.php
+msgid "https://wpadvancedads.com/add-ons/google-ad-manager/"
+msgstr ""
+
+#. Description of the plugin
+#: advanced-ads-gam.php
+msgid "Google Ad Manager Integration for WordPress"
+msgstr ""
+
+#. Author of the plugin
+#: advanced-ads-gam.php
+msgid "Advanced Ads GmbH"
+msgstr ""
+
+#. Author URI of the plugin
+#: advanced-ads-gam.php
+msgid "https://wpadvancedads.com"
+msgstr ""
+
+#: admin/class-advanced-ads-gam-admin.php:158
+msgid "Custom key"
+msgstr ""
+
+#: admin/class-advanced-ads-gam-admin.php:164
+msgid "Post types"
+msgstr ""
+
+#: admin/class-advanced-ads-gam-admin.php:169
+msgid "Page slug"
+msgstr ""
+
+#: admin/class-advanced-ads-gam-admin.php:174
+msgid "Page type"
+msgstr ""
+
+#: admin/class-advanced-ads-gam-admin.php:186
+msgid "Page ID"
+msgstr ""
+
+#: admin/class-advanced-ads-gam-admin.php:187
+msgid "ID of the current post or page."
+msgstr ""
+
+#: admin/class-advanced-ads-gam-admin.php:191
+msgid "Placement slug"
+msgstr ""
+
+#: admin/class-advanced-ads-gam-admin.php:192
+msgid "Slug of the Advanced Ads Placement."
+msgstr ""
+
+#: admin/class-advanced-ads-gam-admin.php:196
+msgid "Post meta"
+msgstr ""
+
+#: admin/class-advanced-ads-gam-admin.php:197
+msgid "Enter the post meta \"meta_key\" as a value."
+msgstr ""
+
+#: admin/class-advanced-ads-gam-admin.php:201
+msgid "User meta"
+msgstr ""
+
+#: admin/class-advanced-ads-gam-admin.php:202
+msgid "Enter the user meta \"meta_key\" as a value."
+msgstr ""
+
+#: admin/class-advanced-ads-gam-admin.php:206
+msgid "Taxonomy"
+msgstr ""
+
+#: admin/class-advanced-ads-gam-admin.php:207
+msgid "Taxonomy of archive pages."
+msgstr ""
+
+#: admin/class-advanced-ads-gam-admin.php:211
+msgid "Categories/Tags/Terms"
+msgstr ""
+
+#: admin/class-advanced-ads-gam-admin.php:212
+msgid "Any terms on single pages, including categories and tags."
+msgstr ""
+
+#: admin/class-advanced-ads-gam-admin.php:213
+msgid "send also on archive pages"
+msgstr ""
+
+#: admin/class-advanced-ads-gam-admin.php:233
+#: admin/class-advanced-ads-gam-admin.php:254
+#: admin/class-advanced-ads-gam-admin.php:257
+msgid "Connect to GAM"
+msgstr ""
+
+#: admin/class-advanced-ads-gam-admin.php:277
+#: admin/views/key-value.php:52
+#: admin/views/key-value.php:67
+#: admin/views/key-value.php:126
+msgid "Type"
+msgstr ""
+
+#: admin/class-advanced-ads-gam-admin.php:278
+#: admin/views/key-value.php:53
+#: admin/views/key-value.php:71
+#: admin/views/key-value.php:138
+msgid "Key"
+msgstr ""
+
+#: admin/class-advanced-ads-gam-admin.php:279
+#: admin/views/key-value.php:54
+#: admin/views/key-value.php:75
+#: admin/views/key-value.php:141
+msgid "Value"
+msgstr ""
+
+#: admin/class-advanced-ads-gam-admin.php:280
+#: admin/views/key-value.php:86
+msgid "Any terms, including categories and tags. Enabled on single and archive pages."
+msgstr ""
+
+#: admin/class-advanced-ads-gam-admin.php:281
+#: admin/views/key-value.php:90
+msgid "Any terms, including categories and tags. Enabled on single pages."
+msgstr ""
+
+#: admin/class-advanced-ads-gam-admin.php:285
+msgid "default"
+msgstr ""
+
+#. translators: amount of ads imported
+#: admin/class-advanced-ads-gam-ajax.php:271
+msgid "%s ad imported."
+msgid_plural "%s ads imported."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/class-advanced-ads-gam-ajax.php:272
+msgid "Open ad overview"
+msgstr ""
+
+#: admin/class-advanced-ads-gam-ajax.php:272
+#: admin/views/ad-search.php:53
+#: admin/views/ad-search.php:57
+#: admin/views/ad-search.php:62
+#: admin/views/ads-list.php:130
+#: admin/views/ads-list.php:131
+msgid "Close"
+msgstr ""
+
+#: admin/class-advanced-ads-gam-ajax.php:439
+msgid "Not Authorized"
+msgstr ""
+
+#: admin/class-advanced-ads-gam-ajax.php:443
+msgid "Bad request"
+msgstr ""
+
+#: admin/class-advanced-ads-gam-api-rest.php:46
+#: admin/class-advanced-ads-gam-oauth2.php:76
+msgid "Invalid JSON string"
+msgstr ""
+
+#: admin/class-advanced-ads-gam-api-rest.php:85
+msgid "Testing the API"
+msgstr ""
+
+#: admin/class-advanced-ads-gam-api-rest.php:123
+msgid "No SOAP. Getting network list"
+msgstr ""
+
+#: admin/class-advanced-ads-gam-api-rest.php:155
+msgid "No SOAP. No access token >> getting ad units list"
+msgstr ""
+
+#: admin/class-advanced-ads-gam-api-rest.php:170
+msgid "No SOAP. unknown response format >> getting ad units list"
+msgstr ""
+
+#: admin/class-advanced-ads-gam-api-rest.php:176
+msgid "No SOAP. Getting all units"
+msgstr ""
+
+#: admin/class-advanced-ads-gam-api-rest.php:196
+msgid "No SOAP. No access token >> getting ad by"
+msgstr ""
+
+#: admin/class-advanced-ads-gam-api-rest.php:215
+msgid "No SOAP. Getting ads by"
+msgstr ""
+
+#: admin/class-advanced-ads-gam-api-soap.php:416
+msgid "Unknown response format"
+msgstr ""
+
+#: admin/class-advanced-ads-gam-api-soap.php:427
+#: admin/views/gam-connect.php:56
+msgid "No Ad Manager network found in this Google account"
+msgstr ""
+
+#. translators: GAM account holder name.
+#: admin/class-advanced-ads-gam-oauth2.php:108
+msgid "Error while renewing access token for \"%s\""
+msgstr ""
+
+#. translators: Google Ad Manager account ID
+#: admin/class-advanced-ads-gam-oauth2.php:128
+msgid "Unknown error while renewing access token for \"%s\""
+msgstr ""
+
+#: admin/class-advanced-ads-gam-oauth2.php:234
+msgid "Error while submitting code"
+msgstr ""
+
+#: admin/class-advanced-ads-gam-oauth2.php:252
+msgid "Unknown error while submitting code"
+msgstr ""
+
+#: admin/views/ad-list-rows.php:11
+msgid "Update ad unit"
+msgstr ""
+
+#: admin/views/ad-list-rows.php:12
+msgid "Remove ad unit"
+msgstr ""
+
+#: admin/views/ad-list-rows.php:21
+msgid "Search ad units"
+msgstr ""
+
+#: admin/views/ad-search.php:7
+msgid "Enter an ad unit name from your Google Ad Manager account"
+msgstr ""
+
+#: admin/views/ad-search.php:10
+msgid "Search"
+msgstr ""
+
+#: admin/views/ad-search.php:21
+#: admin/views/ads-list.php:33
+#: admin/views/ads-list.php:155
+#: admin/views/ads-list.php:195
+#: admin/views/importer/import-table.php:13
+msgid "Name"
+msgstr ""
+
+#: admin/views/ad-search.php:22
+#: admin/views/ads-list.php:35
+#: admin/views/ads-list.php:156
+#: admin/views/ads-list.php:197
+#: admin/views/importer/import-table.php:14
+msgid "Description"
+msgstr ""
+
+#: admin/views/ad-search.php:28
+msgid "No ad found matching that name"
+msgstr ""
+
+#: admin/views/ad-search.php:52
+msgid "The listed ad units are already imported."
+msgstr ""
+
+#: admin/views/ad-search.php:58
+msgid "Load into ad list"
+msgstr ""
+
+#: admin/views/ad-sizes/amp.php:11
+msgid "AMP pages"
+msgstr ""
+
+#: admin/views/ad-sizes/responsive-sizes.php:10
+msgid "Automatically filter out ad sizes that are too large for the available space in the frontend."
+msgstr ""
+
+#: admin/views/ad-sizes/responsive-sizes.php:12
+msgid "Does not work on AMP."
+msgstr ""
+
+#: admin/views/ad-sizes/table-cell.php:4
+#: admin/views/ad-sizes/table-header.php:2
+#: admin/views/ad-sizes/table-row.php:15
+#: admin/views/ad-sizes/table.php:10
+msgid "remove size"
+msgstr ""
+
+#: admin/views/ad-sizes/table-row.php:3
+#: admin/views/ad-sizes/table.php:5
+msgid "min. screen width"
+msgstr ""
+
+#: admin/views/ad-sizes/table-row.php:20
+#: admin/views/ad-sizes/table.php:15
+msgid "new ad size"
+msgstr ""
+
+#: admin/views/ad-sizes/table-row.php:21
+msgid "add screen width"
+msgstr ""
+
+#: admin/views/ad-sizes/table-row.php:22
+msgid "delete"
+msgstr ""
+
+#: admin/views/ad-sizes/table.php:23
+msgid "Ad units with the fluid size selected on AMP pages only work when placed below the fold."
+msgstr ""
+
+#: admin/views/ad-sizes/table.php:24
+msgid "Reset ad sizes"
+msgstr ""
+
+#: admin/views/ads-list.php:27
+#: admin/views/ads-list.php:73
+#: admin/views/ads-list.php:83
+msgid "Ad unit"
+msgstr ""
+
+#: admin/views/ads-list.php:37
+#: admin/views/ads-list.php:157
+#: admin/views/ads-list.php:199
+msgid "Ad Unit Code"
+msgstr ""
+
+#. translators: link to license tab of the settings page.
+#: admin/views/ads-list.php:60
+msgid "Please activate %s to connect your account."
+msgstr ""
+
+#: admin/views/ads-list.php:61
+msgid "your license"
+msgstr ""
+
+#: admin/views/ads-list.php:66
+#: admin/views/ads-list.php:76
+msgid "You need to connect to a Google Ad Manager account"
+msgstr ""
+
+#: admin/views/ads-list.php:67
+#: admin/views/ads-list.php:77
+msgid "Connect"
+msgstr ""
+
+#. translators: 1: link to License tab, 2: closing anchor tag
+#: admin/views/ads-list.php:92
+#: admin/views/gam-network-id.php:48
+msgid "Please activate %1$syour license%2$s to connect your account."
+msgstr ""
+
+#: admin/views/ads-list.php:101
+msgid "The selected ad unit has changed in your GAM account. Please re-save this ad to apply the new changes."
+msgstr ""
+
+#: admin/views/ads-list.php:103
+msgid "Update ad"
+msgstr ""
+
+#: admin/views/ads-list.php:108
+msgid "The selected ad is not from the currently connected account. You can still use it though."
+msgstr ""
+
+#: admin/views/ads-list.php:110
+msgid "Network code"
+msgstr ""
+
+#: admin/views/ads-list.php:111
+#: views/admin/ad-parameters.php:79
+msgid "Ad unit name"
+msgstr ""
+
+#: admin/views/ads-list.php:126
+#: includes/class-advanced-ads-network-gam.php:293
+msgid "Cancel"
+msgstr ""
+
+#: admin/views/ads-list.php:139
+msgid "Select a different ad unit"
+msgstr ""
+
+#: admin/views/ads-list.php:141
+msgid "Select an ad unit"
+msgstr ""
+
+#: admin/views/ads-list.php:147
+msgid "Refresh ad unit data"
+msgstr ""
+
+#: admin/views/ads-list.php:183
+msgid "Remove from available ad units"
+msgstr ""
+
+#: admin/views/gam-connect.php:42
+msgid "Processing authorization"
+msgstr ""
+
+#: admin/views/gam-connect.php:49
+msgid "Switching transport method"
+msgstr ""
+
+#: admin/views/gam-connect.php:60
+msgid "Please select the network account"
+msgstr ""
+
+#: admin/views/gam-connect.php:64
+msgid "Select account"
+msgstr ""
+
+#: admin/views/gam-empty-div.php:9
+msgid "Do not collapse"
+msgstr ""
+
+#: admin/views/gam-empty-div.php:10
+msgid "Collapse if empty"
+msgstr ""
+
+#: admin/views/gam-empty-div.php:11
+msgid "Fill space when ad is loaded"
+msgstr ""
+
+#: admin/views/gam-network-id.php:19
+msgid "Revoke access"
+msgstr ""
+
+#: admin/views/gam-network-id.php:25
+msgid "Test account"
+msgstr ""
+
+#: admin/views/gam-network-id.php:33
+#: admin/views/gam-network-id.php:42
+msgid "Connect account"
+msgstr ""
+
+#: admin/views/gam-network-id.php:34
+msgid "Connect your Google Ad Manager account"
+msgstr ""
+
+#: admin/views/gam-network-id.php:36
+msgid "Please make sure that the API in your GAM account is enabled."
+msgstr ""
+
+#: admin/views/gam-network-id.php:38
+msgid "Manual"
+msgstr ""
+
+#. translators: link to manual page
+#: admin/views/gam-network-id.php:73
+msgid "Please enable the API option in your Ad Manager account and reload this page. Manual %s"
+msgstr ""
+
+#. translators: 1: link to License tab, 2: closing anchor tag
+#: admin/views/gam-network-id.php:84
+msgid "Please re-activate %1$syour license%2$s to update the ad unit list."
+msgstr ""
+
+#: admin/views/importer/base-frame.php:13
+msgid "You can choose which ad units to import."
+msgstr ""
+
+#. translators: amount of ads that can be imported from the Google account
+#: admin/views/importer/base-frame.php:17
+msgid "%d ad unit is not yet imported."
+msgid_plural "%d ad units are not yet imported."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/views/importer/base-frame.php:21
+msgid "One ad unit is not yet imported"
+msgstr ""
+
+#: admin/views/importer/base-frame.php:27
+msgid "Import ad units from your account"
+msgstr ""
+
+#: admin/views/importer/base-frame.php:29
+msgid "Import"
+msgstr ""
+
+#: admin/views/key-value.php:48
+msgid "Key-value targeting"
+msgstr ""
+
+#: admin/views/key-value.php:116
+#: includes/class-advanced-ads-network-gam.php:292
+msgid "Remove"
+msgstr ""
+
+#: admin/views/key-value.php:144
+msgid "Add"
+msgstr ""
+
+#: includes/class-advanced-ads-network-gam.php:119
+msgid "Ad Manager account"
+msgstr ""
+
+#: includes/class-advanced-ads-network-gam.php:130
+msgid "Collapse empty elements"
+msgstr ""
+
+#. translators: The string is followed by the sanitized key-value input before it is saved
+#: includes/class-advanced-ads-network-gam.php:295
+msgid "Will be created as"
+msgstr ""
+
+#. translators: 1: is a link to a support document. 2: closing link
+#: includes/class-autoloader.php:113
+msgid "Your installation of Advanced Ads is incomplete. If you installed Advanced Ads from GitHub, %1$s please refer to this document%2$s to set up your development environment."
+msgstr ""
+
+#. translators: %s: WP_ENVIRONMENT_TYPES
+#: includes/class-autoloader.php:157
+msgid "The %s constant is no longer supported."
+msgstr ""
+
+#: includes/class-bootstrap.php:95
+msgid "<strong>Advanced Ads – Google Ad Manager Integration</strong> requires the <strong>Advanced Ads free</strong> plugin to be installed and activated on your site."
+msgstr ""
+
+#. translators: %s: Plugin name
+#: includes/class-bootstrap.php:109
+msgid "Your version of <strong>Advanced Ads – Google Ad Manager Integration</strong> is incompatible with <strong>Advanced Ads %s</strong> and has been deactivated. Please update the plugin to the latest version."
+msgstr ""
+
+#: includes/class-bootstrap.php:129
+#: includes/class-bootstrap.php:152
+msgid "Important Notice"
+msgstr ""
+
+#: includes/class-bootstrap.php:130
+msgid "Addons listed below requires the <strong><a href=\"https://wpadvancedads.com/?utm_source=advanced-ads&utm_medium=link&utm_campaign=activate-advanced-ads-gam\" target=\"_blank\">Advanced Ads</a></strong> plugin to be installed and activated on your site."
+msgstr ""
+
+#. translators: %s: Plugin name
+#: includes/class-bootstrap.php:155
+msgid "Your versions of the Advanced Ads addons listed below are incompatible with <strong>Advanced Ads %s</strong> and have been deactivated. Please update the plugin to the latest version."
+msgstr ""
+
+#: includes/class-bootstrap.php:180
+msgid "The following addons are affected:"
+msgstr ""
+
+#: includes/class-bootstrap.php:225
+msgid "Install Now"
+msgstr ""
+
+#: includes/class-bootstrap.php:233
+msgid "Activate Now"
+msgstr ""
+
+#: includes/predefined-sizes.php:11
+msgid "select a size"
+msgstr ""
+
+#: includes/predefined-sizes.php:12
+msgid "fluid"
+msgstr ""
+
+#: includes/types/type-gam.php:47
+msgid "Google Ad Manager"
+msgstr ""
+
+#: includes/types/type-gam.php:56
+msgid "Use ad units from your Google Ad Manager account"
+msgstr ""
+
+#: views/admin/ad-parameters.php:49
+msgid "Ad sizes"
+msgstr ""
+
+#: views/admin/ad-parameters.php:54
+msgid "This ad unit does not have any ad sizes"
+msgstr ""
+
+#: views/admin/ad-parameters.php:77
+msgid "The selected ad unit is not in your ad list."
+msgstr ""
+
+#: views/admin/ad-parameters.php:84
+msgid "Auto-refresh"
+msgstr ""
+
+#: views/admin/ad-parameters.php:88
+msgid "seconds"
+msgstr ""
+
+#: views/admin/ad-parameters.php:91
+msgid "Google suggests a minimum value of 30 seconds."
+msgstr ""
+
+#. translators: 1: anchor tag that links to Google's docs, 2: closing anchor tag
+#: views/admin/ad-parameters.php:97
+msgid "Important: To comply with Google policy and enable your inventory to compete on Ad Exchange, %1$syou must declare which portions of your inventory refresh%2$s."
+msgstr ""
+
+#: views/admin/ad-parameters.php:109
+msgid "Fluid sizes cannot be aligned left or right. Please choose another option for Position."
+msgstr ""
