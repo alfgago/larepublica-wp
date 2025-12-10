@@ -101,7 +101,6 @@ class SEO_Analyzer {
 	 * @return void
 	 */
 	public function set_url() {
-		update_option( 'rank_math_viewed_seo_analyer', true, false ); // Code to update the viewed value to remove the New label.
 
 		$this->api_url = $this->do_filter( 'seo_analysis/api_endpoint', 'https://rankmath.com/analyze/v2/json/' );
 		if ( ! empty( $_REQUEST['u'] ) && $this->is_allowed_url( Param::request( 'u' ) ) ) { // phpcs:ignore
@@ -204,7 +203,7 @@ class SEO_Analyzer {
 		$this->results_date = get_option( $option . '_date' );
 
 		$url = get_option( $option . '_url' );
-		if ( false !== $url ) {
+		if ( $url ) {
 			$this->analyse_url = $url;
 		}
 

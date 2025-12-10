@@ -2,7 +2,7 @@
   "wp": {
     "name": "Advanced Ads",
     "description": "Manage and optimize your ads in WordPress",
-    "version": "2.0.9",
+    "version": "2.0.14",
     "requireWP": "5.7",
     "requirePHP": "7.4",
     "textDomain": "advanced-ads",

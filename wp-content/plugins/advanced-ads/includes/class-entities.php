@@ -203,7 +203,7 @@ class Entities implements Integration_Interface {
 
 		$args = [
 			'public'            => false,
-			'hierarchical'      => true,
+			'hierarchical'      => false,
 			'labels'            => $labels,
 			'show_ui'           => true,
 			'show_in_nav_menus' => false,

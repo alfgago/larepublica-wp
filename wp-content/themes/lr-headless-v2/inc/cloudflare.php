@@ -107,6 +107,7 @@ function clear_cloudflare_multiple_domains_cache($request) {
             $wpapi_url_id, // WP API URL
             str_replace('https://wpapi.larepublica.net', 'https://www.larepublica.net', $current_url), // Production URL
             "https://www.larepublica.net/noticia/{$post_id}?preview=true",
+            "https://www.larepublica.net/noticia/$slug",
             "https://www.larepublica.net/_next/data/$hash/noticia/$post_id.json",
             "https://www.larepublica.net/_next/data/$hash/noticia/$slug.json",
             "https://www.larepublica.net/_next/data/$hash/noticia/$slug.json?slug=$slug",
@@ -333,13 +334,15 @@ function get_all_cache_urls_for_post($post_id, $hash) {
 }
 
 function cache_clear_log($message) {
-    /*$log_file = WP_CONTENT_DIR . '/cache-clear.log'; // This puts the log in wp-content/
+    /*
+    $log_file = WP_CONTENT_DIR . '/cache-clear.log'; // This puts the log in wp-content/
     $date = date('Y-m-d H:i:s');
     $entry = "[$date] $message\n";
-    file_put_contents($log_file, $entry, FILE_APPEND | LOCK_EX);*/
+    file_put_contents($log_file, $entry, FILE_APPEND | LOCK_EX);
+    */
 }
 
-use WP_REST_Request;
+// use WP_REST_Request;
 
 if (defined('WP_CLI') && WP_CLI) {
     WP_CLI::add_command('test_cloudflare_cache', function () {
@@ -370,7 +373,7 @@ if (defined('WP_CLI') && WP_CLI) {
         foreach ($post_ids as $post_id) {
             WP_CLI::log("Clearing cache for post ID: $post_id");
             // Simulate a REST Request
-            $request = new WP_REST_Request('GET');
+            // $request = new WP_REST_Request('GET');
             $request->set_param('id', $post_id);
             clear_cloudflare_multiple_domains_cache($request);
             sleep(5); // 5 seconds between each request

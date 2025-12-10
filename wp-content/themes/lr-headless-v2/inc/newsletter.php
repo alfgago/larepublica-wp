@@ -25,8 +25,8 @@ function sendgrid_send_test_popular_digest() {
     foreach ($articles as $a) {
         $sendgrid_articles[] = [
             'url'         => 'https://www.larepublica.net/noticia/' . $a['slug'],
-            'title'       => $a['title'],
-            'excerpt'     => $a['excerpt'],
+            'title'       => sg_clean_text($a['title']),
+            'excerpt'     => sg_clean_text($a['excerpt']),
             'image_url'   => $a['featured_image'] ?: $a['featured_full'],
             'image_right' => false,
         ];
@@ -57,7 +57,7 @@ function sendgrid_send_test_popular_digest() {
 
     $ch = curl_init('https://api.sendgrid.com/v3/mail/send');
     curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "POST");
-    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
+    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($ch, CURLOPT_HTTPHEADER, [
         "Authorization: Bearer $sendgrid_api_key",
@@ -199,7 +199,7 @@ function sendgrid_send_digest_to_emails($emails, $template_id, $dynamic_data, $s
 
         $ch = curl_init('https://api.sendgrid.com/v3/mail/send');
         curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "POST");
-        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
+        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_HTTPHEADER, [
             "Authorization: Bearer $sendgrid_api_key",
@@ -216,6 +216,10 @@ function sendgrid_send_digest_to_emails($emails, $template_id, $dynamic_data, $s
         }
         sleep(1); // Optional: prevent SendGrid rate limits
     }
+}
+
+function sg_clean_text($s) {
+    return html_entity_decode( wp_strip_all_tags( (string)$s ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
 }
 
 
@@ -253,8 +257,8 @@ function sendgrid_send_daily_popular_digest() {
     foreach ($articles as $a) {
         $sendgrid_articles[] = [
             'url'         => 'https://www.larepublica.net/noticia/' . $a['slug'],
-            'title'       => $a['title'],
-            'excerpt'     => $a['excerpt'],
+            'title'       => sg_clean_text($a['title']),
+            'excerpt'     => sg_clean_text($a['excerpt']),
             'image_url'   => $a['featured_full'] ?: $a['featured_image'],
             'image_right' => false,
         ];

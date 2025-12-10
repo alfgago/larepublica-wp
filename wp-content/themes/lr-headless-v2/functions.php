@@ -187,6 +187,7 @@ require get_template_directory() . '/inc/template-functions.php';
  */
 require get_template_directory() . '/inc/customizer.php';
 
+
 /**
  * Load Jetpack compatibility file.
  */
@@ -207,6 +208,12 @@ require get_template_directory() . '/inc/import-bbc.php';
 require get_template_directory() . '/inc/cloudflare.php';
 require get_template_directory() . '/inc/newsletter.php';
 require get_template_directory() . '/inc/sitemap.php';
+require get_stylesheet_directory() . '/inc/acf-fields.php';
+
+add_filter('content_save_pre', function ($content) {
+    return preg_replace('/&nbsp;+/u', ' ', $content);
+});
+
 
 function disable_gutenberg_except_posts($can_edit, $post_type) {
     if ($post_type !== 'post') {
@@ -706,128 +713,293 @@ add_filter('wp_insert_post_data', function($data, $postarr) {
     return $data;
 }, 10, 2);
 
-// 1. Metabox para CUSTOM EMBED
-add_action('add_meta_boxes', function() {
-    add_meta_box(
-        'custom_embed_box',
-        'Custom Embeds',
-        'render_custom_embed_metabox',
-        ['post', 'page'],
-        'advanced',
-        'high'
-    );
-});
+/**
+ * 1) GUTENBERG / REST: bloquea publicar si no hay categorías
+ *    o si solo está la categoría por defecto.
+ */
+function fs_block_publish_without_valid_category( $prepared_post, $request ) {
+    $new_status = $request['status'] ?? '';
+    if ( ! in_array( $new_status, ['publish','future'], true ) ) return $prepared_post;
 
-function render_custom_embed_metabox($post) {
-    $blocks = get_post_meta($post->ID, '_custom_embed_blocks', true);
-    if (!is_array($blocks)) $blocks = [];
-    ?>
-    <div id="custom-embed-container">
-    <?php foreach ($blocks as $i => $block): 
-        $decoded = isset($block['html']) ? base64_decode($block['html']) : '';
-        $id = $i;
-    ?>
-        <div class="custom-embed-block" style="margin-bottom:1em;border:1px solid #eee;padding:1em;position:relative;">
-            <label><b>Embed HTML:</b></label><br>
-            <textarea class="custom-embed-textarea" data-block-id="<?=esc_attr($id)?>" rows="4" style="width:100%;font-family:monospace;"><?=esc_textarea($decoded)?></textarea>
-            <input type="hidden" class="encrypted" name="custom_embed_blocks[<?=$id?>][html]" value="<?=esc_attr($block['html'] ?? '')?>">
-            <br>
-            <button type="button" class="button copy-custom-embed-shortcode" style="margin-top:4px;" 
-                data-shortcode="[custom_embed id='<?=$id?>' post_id='<?=$post->ID?>']">
-                Copiar Shortcode
-            </button>
-        </div>
-    <?php endforeach; ?>
-    </div>
-    <button type="button" class="button" id="add-custom-embed-block">Agregar Embed</button>
-    <script>
-    function encodeBase64(str) {
-        try { return btoa(unescape(encodeURIComponent(str))); }
-        catch(e){ return ''; }
-    }
-    function decodeBase64(str) {
-        try { return decodeURIComponent(escape(atob(str))); }
-        catch(e){ return ''; }
-    }
-    // Actualiza todos los .encrypted a partir del textarea
-    function syncEncryptedInputs() {
-        document.querySelectorAll('.custom-embed-block').forEach(function(block){
-            var textarea = block.querySelector('.custom-embed-textarea');
-            var hidden = block.querySelector('.encrypted');
-            if (textarea && hidden) {
-                // Si el valor NO está cifrado (no parece base64), cifrarlo y ponerlo en hidden
-                if (textarea.value && (textarea.value.includes('<') || textarea.value.includes('iframe') || textarea.value.includes('script'))) {
-                    hidden.value = encodeBase64(textarea.value);
-                }
-                // Si el textarea está vacío pero el hidden tiene base64, decodifica al editar
-                if (!textarea.value && hidden.value && !hidden.value.includes('<')) {
-                    textarea.value = decodeBase64(hidden.value);
-                }
-            }
-        });
-    }
-    setInterval(syncEncryptedInputs, 1000);
+    $post_type = $prepared_post->post_type ?? 'post';
+    if ( ! is_object_in_taxonomy( $post_type, 'category' ) ) return $prepared_post;
 
-    document.addEventListener('DOMContentLoaded', function(){
-        // Agregar nuevo bloque
-        document.getElementById('add-custom-embed-block').onclick = function(e){
-            e.preventDefault();
-            const container = document.getElementById('custom-embed-container');
-            const id = Date.now();
-            // Obtén el postId del contexto global (solo en backend)
-            const postId = <?= isset($post->ID) ? intval($post->ID) : 0 ?>;
-            let html = `
-            <div class="custom-embed-block" style="margin-bottom:1em;border:1px solid #eee;padding:1em;position:relative;">
-                <label><b>Embed HTML:</b></label><br>
-                <textarea class="custom-embed-textarea" data-block-id="${id}" rows="4" style="width:100%;font-family:monospace;"></textarea>
-                <input type="hidden" class="encrypted" name="custom_embed_blocks[${id}][html]" value="">
-                <br>
-                <button type="button" class="button copy-custom-embed-shortcode" style="margin-top:4px;" 
-                    data-shortcode="[custom_embed id='${id}' post_id='${postId}']">
-                    Copiar Shortcode
-                </button>
-            </div>`;
-            container.insertAdjacentHTML('beforeend', html);
-        };
+    $default_cat_id = (int) get_option( 'default_category' );
 
-        // Copiar shortcode
-        document.addEventListener('click', function(e){
-            if(e.target.classList.contains('copy-custom-embed-shortcode')){
-                e.preventDefault();
-                const shortcode = e.target.getAttribute('data-shortcode');
-                navigator.clipboard.writeText(shortcode);
-                e.target.textContent = '¡Copiado!';
-                setTimeout(() => e.target.textContent = 'Copiar Shortcode', 1200);
-            }
-        });
+    // Categorías enviadas por Gutenberg o, si no vienen, las actuales.
+    $cats = $request['categories'] ?? null;
+    if ( ! $cats && ! empty( $request['id'] ) ) {
+        $cats = wp_get_post_categories( (int) $request['id'] );
+    }
+    $cats = is_array( $cats ) ? array_map( 'intval', $cats ) : [];
+
+    $only_default  = ( count( $cats ) === 1 && $cats[0] === $default_cat_id );
+    $none_selected = ( count( $cats ) === 0 );
+
+    if ( $none_selected || $only_default ) {
+        $default_cat_name = get_cat_name( $default_cat_id ) ?: 'Sin categoría';
+        $msg = $none_selected
+            ? 'Selecciona al menos una categoría para continuar.'
+            : sprintf( 'Selecciona al menos una categoría distinta de «%s» y elimínala para continuar.', $default_cat_name );
+
+        return new WP_Error( 'category_required', $msg, [ 'status' => 400 ] );
+    }
+
+    return $prepared_post;
+}
+add_filter( 'rest_pre_insert_post', 'fs_block_publish_without_valid_category', 10, 2 );
+
+
+/**
+ * 2) CLÁSICO / QUICK EDIT (respaldo):
+ *    Solo para peticiones NO-REST. Verifica al final de la transición.
+ */
+function fs_check_category_on_publish_transition( $new_status, $old_status, $post ) {
+    // Si viene de REST (Gutenberg), no hacemos nada aquí
+    if ( defined('REST_REQUEST') && REST_REQUEST ) return;
+
+    if ( $new_status !== 'publish' || $old_status === 'publish' ) return;
+    if ( wp_is_post_revision( $post->ID ) ) return;
+    if ( ! is_object_in_taxonomy( $post->post_type, 'category' ) ) return;
+
+    $default_cat_id = (int) get_option( 'default_category' );
+
+    // Usamos get_the_terms para evitar rarezas y obtenemos IDs
+    $terms = get_the_terms( $post->ID, 'category' );
+    $cats  = $terms && ! is_wp_error($terms) ? array_map( fn($t) => (int)$t->term_id, $terms ) : [];
+
+    $only_default  = ( count( $cats ) === 1 && $cats[0] === $default_cat_id );
+    $none_selected = ( count( $cats ) === 0 );
+
+    if ( $none_selected || $only_default ) {
+        remove_action( 'transition_post_status', 'fs_check_category_on_publish_transition', 50 );
+        wp_update_post( [ 'ID' => $post->ID, 'post_status' => 'draft' ] );
+        add_action( 'transition_post_status', 'fs_check_category_on_publish_transition', 50, 3 );
+
+        add_filter( 'redirect_post_location', function( $location ) use ( $none_selected ) {
+            return add_query_arg( $none_selected ? 'cat_none' : 'cat_default', 1, $location );
+        } );
+    }
+}
+// prioridad alta para correr bien al final del ciclo clásico
+add_action( 'transition_post_status', 'fs_check_category_on_publish_transition', 50, 3 );
+
+
+/**
+ * 3) Avisos en el flujo clásico.
+ */
+function fs_admin_notices_category_required() {
+    if ( isset( $_GET['cat_none'] ) ) {
+        echo '<div class="notice notice-error is-dismissible"><p>Selecciona al menos una categoría para continuar. La entrada se guardó como Borrador.</p></div>';
+    } elseif ( isset( $_GET['cat_default'] ) ) {
+        $default_cat_name = get_cat_name( (int) get_option( 'default_category' ) ) ?: 'Sin categoría';
+        printf(
+            '<div class="notice notice-error is-dismissible"><p>%s</p></div>',
+            esc_html( sprintf(
+                'Selecciona al menos una categoría distinta de «%s» y elimínala para continuar. La entrada se guardó como Borrador.',
+                $default_cat_name
+            ) )
+        );
+    }
+}
+add_action( 'admin_notices', 'fs_admin_notices_category_required' );
+
+add_filter('wpcf7_form_action_url', 'remove_unit_tag');
+
+function remove_unit_tag($url){
+    $remove_unit_tag = explode('#',$url);
+    $new_url = $remove_unit_tag[0];
+    return $new_url;
+}
+
+
+
+// add_action('init', function () {
+//     if (!is_admin() && isset($_GET['set_reciclaje']) && current_user_can('manage_options')) {
+//         $post_id = 1256141;
+
+//         $pretitulo = 'Reciclaje, Costa Rica, Medio Ambiente';
+//         $bajada    = 'Reciclaje en Costa Rica 2025: qué se recicla, dónde y cómo';
+
+//         $icon_que_url  = 'https://wpapi.larepublica.net/wp-content/uploads/2025/11/que.svg';
+//         $icon_como_url = 'https://wpapi.larepublica.net/wp-content/uploads/2025/11/como.svg';
+//         $icon_pasa_url = 'https://wpapi.larepublica.net/wp-content/uploads/2025/11/pasa.svg';
+
+//         $id_que  = function_exists('attachment_url_to_postid') ? attachment_url_to_postid($icon_que_url)  : 0;
+//         $id_como = function_exists('attachment_url_to_postid') ? attachment_url_to_postid($icon_como_url) : 0;
+//         $id_pasa = function_exists('attachment_url_to_postid') ? attachment_url_to_postid($icon_pasa_url) : 0;
+
+//         $icon_que  = $id_que  ? $id_que  : $icon_que_url;
+//         $icon_como = $id_como ? $id_como : $icon_como_url;
+//         $icon_pasa = $id_pasa ? $id_pasa : $icon_pasa_url;
+
+//         $make_data = function ($desc_que, $desc_como, $desc_pasa) use ($icon_que, $icon_como, $icon_pasa) {
+//             return [
+//                 ['titulo' => '¿Qué se recicla?', 'icono' => $icon_que,  'descripcion' => $desc_que],
+//                 ['titulo' => '¿Cómo se recicla?', 'icono' => $icon_como, 'descripcion' => $desc_como],
+//                 ['titulo' => '¿Qué pasa con estos residuos?', 'icono' => $icon_pasa, 'descripcion' => $desc_pasa],
+//             ];
+//         };
+
+//         $sj_que  = 'Cartón, papel, envases plásticos (PET #1-2), latas, tetrabrik y vidrio. No se aceptan bolsas plásticas, envoltorios ni películas protectoras limpias o sucias, ya que causan obstrucción en las líneas de selección.';
+//         $sj_como = 'Los materiales deben estar limpios y separados por tipo. La Municipalidad pone a disposición un visor en línea para consultar horarios y rutas de recolección específicas por barrio Facebook e Instagram.';
+//         $sj_pasa = 'Son trasladados al Centro de Recuperación de Valorizables donde se clasifican para luego enviar a plantas recicladoras o cooperativas locales.';
+
+//         $al_que  = 'Cartón, papel, vidrio, aluminio, latas, tetrabrik y envases plásticos, incluyendo bolsas limpias de plástico PET reutilizable.';
+//         $al_como = 'Cobertura del 100% del cantón, con recolección cada dos semanas en cada distrito según calendario oficial 2025. Empieza entre las 6:00 a.m. y se realiza por rutas definidas, por ejemplo: Ruta 9: Alajuela Centro–Canoas–Sabanilla.';
+//         $al_pasa = 'Son recolectados por Costa Rica Waste Service, trasladados y procesados en plantas con permisos legales.';
+
+//         $he_que  = 'Cartón, papel, tetrabrik, envases metálicos, periódicos, botellas de vidrio (se colocan fuera de la bolsa o caja para visibilidad) y plásticos limpios.';
+//         $he_como = 'Recolección semanal a partir de las 6:00 a.m., en zonas urbanas como Heredia Centro, Silvia, Bermúdez, Cubujuquí, entre otras. Es indispensable mantener los materiales separados, limpios y secos.';
+//         $he_pasa = 'La Municipalidad coordina centros de acopio y trabaja con cooperativas o empresas para su valorización.';
+
+//         $ca_que  = 'Botellas plásticas, tetrapak, hojalata, aluminio, papel y cartón. También reciben pequeños aparatos electrónicos (RAEE) y residuos especiales en campañas específicas.';
+//         $ca_como = 'Operan un Centro de Acopio Municipal que recibe valorizables de lunes a viernes de 7:00 a.m. a 3:00 p.m. Debe llevar sus residuos debidamente clasificados y limpios. Además, se realizan campañas periódicas de recolección en diferentes distritos con horarios establecidos y rutas definidas.';
+//         $ca_pasa = 'El Centro de Acopio procesa y canaliza los materiales hacia recicladoras o cooperativas; también reciben electrónicos y materiales especiales en campañas.';
+
+//         $de_que  = 'Papel, cartón, vidrio, plástico, algunos residuos electrónicos y especiales como pilas y aceite usado.';
+//         $de_como = 'Desamparados es uno de los pocos cantones que cuenta con un programa de reciclaje que cubre el 100% de su territorio y fomenta la generación responsable de residuos sólidos y residuos valorizables especiales.';
+//         $de_pasa = 'Los materiales se llevan a centros de valorización municipal. Se promueven iniciativas para reingresar materiales al ciclo productivo y fomentar empleo local.';
+
+//         $lugares = [
+//             ['nombre' => 'San José',      'data' => $make_data($sj_que, $sj_como, $sj_pasa)],
+//             ['nombre' => 'Municipalidad de Alajuela',      'data' => $make_data($al_que, $al_como, $al_pasa)],
+//             ['nombre' => 'Municipalidad de Heredia',       'data' => $make_data($he_que, $he_como, $he_pasa)],
+//             ['nombre' => 'Municipalidad de Cartago',       'data' => $make_data($ca_que, $ca_como, $ca_pasa)],
+//             ['nombre' => 'Municipalidad de Desamparados',  'data' => $make_data($de_que, $de_como, $de_pasa)],
+//         ];
+
+//         $footer_img_url = 'https://wpapi.larepublica.net/wp-content/uploads/2025/11/footer-recicla-1.webp';
+//         $pb_img_url     = 'https://wpapi.larepublica.net/wp-content/uploads/2025/11/image-4.png';
+
+//         $footer_img_id = function_exists('attachment_url_to_postid') ? attachment_url_to_postid($footer_img_url) : 0;
+//         $pb_img_id     = function_exists('attachment_url_to_postid') ? attachment_url_to_postid($pb_img_url)     : 0;
+
+//         $footer = [
+//             'imagen' => $footer_img_id ? $footer_img_id : $footer_img_url,
+//             'info'   => '<h2>4 Consejos clave para reciclar</h2>
+// <ul>
+//  	<li>Lavar y secar los residuos antes de colocarlos en las bolsas.</li>
+//  	<li>No incluir residuos orgánicos, sanitarios o mezclados con residuos valorizables.</li>
+//  	<li>No se aceptan: colillas de cigarro, empaques sucios, vidrio roto mal empacado.</li>
+//  	<li>Reutiliza lo que puedas antes de desechar.</li>
+// </ul>'
+//         ];
+
+//         if (function_exists('update_field')) {
+//             update_field('pretitulo',  $pretitulo,  $post_id);
+//             update_field('bajada',     $bajada,     $post_id);
+//             update_field('lugares',    $lugares,    $post_id);
+//             update_field('footer',     $footer,     $post_id);
+//             update_field('powered_by', $pb_img_id ? $pb_img_id : $pb_img_url, $post_id);
+//         }
+
+//         clean_post_cache($post_id);
+//         wp_die('OK: Lugares + footer + powered_by actualizados.');
+//     }
+// });
+
+
+add_action('admin_footer-post.php', 'acf_embed_sync_script');
+add_action('admin_footer-post-new.php', 'acf_embed_sync_script');
+
+function acf_embed_sync_script() { ?>
+<script>
+
+
+    window.copyShortcode = (btn) => {
+        const parent = btn.parentNode;
+        const copyInput = parent.querySelector('.copy-input');
+
+        copyInput.select();
+        copyInput.setSelectionRange(0, 99999); // mobile safe
+        navigator.clipboard.writeText(copyInput.value);
+        btn.textContent = '¡Copiado!';
+        setTimeout(()=>btn.textContent='Copiar Shortcode', 1200);
+    }
+
+(function(){
+
+  const encodeB64 = str => {
+    try { return btoa(unescape(encodeURIComponent(str))); }
+    catch(e){ return ''; }
+  };
+
+  // copy function
+
+  // main loop
+  setInterval(() => {
+    document.querySelectorAll('[data-name="embed_html"]').forEach(container => {
+      const hidden = container.querySelector('textarea');
+      if (!hidden) return;
+
+      // hide original field
+      if (!hidden.classList.contains('acf-sync-hidden')) {
+        hidden.classList.add('acf-sync-hidden');
+        hidden.style.display = 'none';
+      }
+
+      // create UI if missing
+      let syncDiv = container.querySelector('.sync-div');
+      if (!syncDiv) {
+        syncDiv = document.createElement('div');
+        syncDiv.className = 'sync-div';
+        syncDiv.innerHTML = `
+          <textarea class="acf-sync-text" rows="5" style="width:100%;font-family:monospace;margin-top:6px;max-width: 800px;" placeholder="Pega tu embed HTML..."></textarea>
+          <code style="display:block;margin-top:4px;background:#f6f7f7;padding:3px 6px;border-radius:3px; max-width: 800px; word-break: break-all;"></code>
+          <input type="text" class="copy-input" style="margin-top:6px;width:100%;font-family:monospace; scale:0; word-break: break-all;" />
+          <button type="button" onclick="window.copyShortcode(this);" class="button copy-shortcode-btn" style="margin-top:6px;">Copiar Shortcode</button>
+        `;
+        container.appendChild(syncDiv);
+      }
+
+      const vis  = syncDiv.querySelector('.acf-sync-text');
+      const code = syncDiv.querySelector('code');
+      const copyInput = syncDiv.querySelector('.copy-input');
+
+      // update encoded + shortcode
+      const encoded = encodeB64(vis.value.trim());
+      hidden.value = encoded;
+      const shortcode = `[custom_embed code='${encoded}']`;
+      code.textContent = shortcode;
+      copyInput.value = shortcode;
     });
-    </script>
-    <?php
-}
+  }, 1000);
 
-// 2. Guardar los campos (sin volver a cifrar)
-add_action('save_post', function($post_id){
-    if (!isset($_POST['custom_embed_blocks'])) {
-        delete_post_meta($post_id, '_custom_embed_blocks');
-        return;
+})();
+</script>
+<?php }
+
+
+// ============ Shortcode renderer (supports code= and legacy) ============
+add_shortcode('custom_embed', function($atts){
+  $atts = shortcode_atts(['code'=>'','id'=>'','post_id'=>''], $atts);
+
+  // New: self-contained Base64
+  if (!empty($atts['code'])) {
+    $decoded = base64_decode($atts['code'], true);
+    if ($decoded === false || !preg_match('/<(iframe|script|div|span|p|a|img|h\d|video|object|embed)/i', $decoded)) return '';
+    return '<div class="custom-embed">'.$decoded.'</div>';
+  }
+
+  // Legacy: ACF repeater by index
+  if ($atts['id'] !== '' && !empty($atts['post_id'])) {
+    $post_id = (int)$atts['post_id'];
+    $index   = (int)$atts['id'];
+    $embeds = get_field('custom_embeds', $post_id);
+    if (is_array($embeds) && isset($embeds[$index]['embed_html'])) {
+      $html = $embeds[$index]['embed_html'];
+      if (preg_match('/^[A-Za-z0-9+\/=\s]+$/', $html)) $html = base64_decode($html, true) ?: $html;
+      return '<div class="custom-embed">'.$html.'</div>';
     }
-    $data = [];
-    foreach ($_POST['custom_embed_blocks'] as $id => $block) {
-        $data[$id] = ['html' => $block['html']];
+    // Legacy meta fallback
+    $legacy = get_post_meta($post_id, '_custom_embed_blocks', true);
+    if (is_array($legacy) && isset($legacy[$index]['html'])) {
+      $html = $legacy[$index]['html'];
+      if (preg_match('/^[A-Za-z0-9+\/=\s]+$/', $html)) $html = base64_decode($html, true) ?: $html;
+      return '<div class="custom-embed">'.$html.'</div>';
     }
-    update_post_meta($post_id, '_custom_embed_blocks', $data);
+  }
+
+  return '';
 });
-
-// 3. Shortcode handler
-function render_custom_embed_shortcode($atts) {
-    $atts = shortcode_atts(['id'=>'', 'post_id'=>''], $atts);
-    $post_id = $atts['post_id'] ?: (get_the_ID() ?: (is_admin() && isset($_GET['post']) ? $_GET['post'] : null));
-    if (!$atts['id'] || !$post_id) return '';
-    $blocks = get_post_meta($post_id, '_custom_embed_blocks', true);
-    if (!isset($blocks[$atts['id']]['html'])) return '';
-    $html = base64_decode($blocks[$atts['id']]['html']);
-    // NO wp_kses_post, NO filtering!
-    return '<div class="custom-embed">'.$html.'</div>';
-}
-add_shortcode('custom_embed', 'render_custom_embed_shortcode');
-

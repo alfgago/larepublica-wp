@@ -5,7 +5,7 @@ Tags: seo, WordPress SEO, google search console, schema, redirection,
 Tested up to: 6.8
 Requires at least: 6.3
 Requires PHP: 7.4
-Stable tag: 1.0.246
+Stable tag: 1.0.258
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -339,12 +339,11 @@ Please drop us an email at support@rankmath.com, and we will be more than happy 
 
 == Changelog ==
 
-= 1.0.246 [June 04, 2025] =
-- Added: Features & Benefits field in [Content AI FAQ tool](https://rankmath.com/kb/content-ai-frequently-asked-questions-tool/)
-- Added: New filter to remove one or more [Content AI tests](https://rankmath.com/kb/filters-hooks-api-developer/#remove-content-analysis)
-- Improved: [Content AI Research tool recommendations](https://rankmath.com/kb/how-to-use-content-ai/) on WooCommerce products as product pages don't contain much content
-- Improved: Title, tooltip & number formats used in [Analytics stats](https://rankmath.com/kb/analytics) to make them easier to understand
-- Fixed: Clicking "Back" in the second step of [Setup Wizard](https://rankmath.com/kb/how-to-setup/) was breaking the page after the last update
-- Fixed: Translated strings were not showing on [Divi's Frontend editor](https://rankmath.com/blog/divi-seo/)
+= 1.0.258 [Nov 19, 2025] =
+- Improved: [Filter to remove global Schema entities](https://rankmath.com/kb/filters-hooks-api-developer/#remove-global-schema-entities) will now work on the taxonomy pages as well
+- Fixed: PHP error on Site editor page
+- Fixed: The [Fix with AI tool](https://rankmath.com/kb/fix-seo-tests-with-content-ai/) for the content tests was not highlighting all the changes
+- Fixed: The Fix with AI tool was not working on non-content tests when the post content is empty
+- Fixed: Missing [Business type option in the Setup wizard](https://rankmath.com/kb/how-to-setup/#business-type) when Small Business type is selected in the Site type
 
 Full changelog can be found here - **[Rank Math changelog](https://rankmath.com/changelog/?utm_source=Plugin&utm_medium=Changelog&utm_campaign=WP)**

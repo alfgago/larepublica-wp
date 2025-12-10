@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Advanced Ads 2.0.8\n"
+"Project-Id-Version: Advanced Ads 2.0.13\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/advanced-ads\n"
-"Last-Translator: Thomas Maier <post@webzunft.de>\n"
-"Language-Team: webgilde <support@wpadvancedads.com>\n"
+"Last-Translator: Shakeeb Ahmed <me@shakeebahmed.com>\n"
+"Language-Team: Advanced Ads <support@wpadvancedads.com>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-05-21T13:33:32+00:00\n"
+"POT-Creation-Date: 2025-10-30T17:04:37+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: advanced-ads\n"
@@ -524,7 +524,7 @@ msgstr ""
 #: includes/admin/metaboxes/class-ad-layout.php:63
 #: includes/admin/metaboxes/class-ad-types.php:63
 #: includes/ads/types/type-plain.php:230
-#: includes/utilities/class-wordpress.php:429
+#: includes/utilities/class-wordpress.php:432
 #: modules/ads-txt/admin/views/setting-create.php:26
 #: modules/gadsense/admin/views/adsense-ad-parameters.php:142
 #: modules/privacy/admin/views/setting-general.php:43
@@ -1182,7 +1182,7 @@ msgid "Status"
 msgstr ""
 
 #: classes/display-conditions.php:734
-#: includes/abstracts/abstract-ad.php:830
+#: includes/abstracts/abstract-ad.php:836
 #: includes/admin/class-groups-list-table.php:362
 #: views/admin/placements/quick-edit.php:16
 #: views/admin/tables/ads/column-date.php:16
@@ -1550,21 +1550,21 @@ msgid "Check this if you don’t want the following elements to float around the
 msgstr ""
 
 #. translators: %s is a date.
-#: includes/abstracts/abstract-ad.php:804
+#: includes/abstracts/abstract-ad.php:813
 msgid "starts %s"
 msgstr ""
 
 #. translators: %s is a date.
-#: includes/abstracts/abstract-ad.php:818
+#: includes/abstracts/abstract-ad.php:825
 msgid "expires %s"
 msgstr ""
 
 #. translators: %s is a date.
-#: includes/abstracts/abstract-ad.php:824
+#: includes/abstracts/abstract-ad.php:831
 msgid "expired %s"
 msgstr ""
 
-#: includes/abstracts/abstract-ad.php:833
+#: includes/abstracts/abstract-ad.php:837
 #: includes/admin/class-placement-quick-edit.php:48
 #: views/admin/placements/edit-modal/fields/status.php:13
 #: views/admin/placements/quick-edit.php:17
@@ -1572,12 +1572,12 @@ msgstr ""
 msgid "Draft"
 msgstr ""
 
-#: includes/abstracts/abstract-ad.php:836
+#: includes/abstracts/abstract-ad.php:838
 msgid "Trashed"
 msgstr ""
 
 #. translators: %1$s is a placement name, %2$s is the ads name.
-#: includes/abstracts/abstract-ad.php:1213
+#: includes/abstracts/abstract-ad.php:1211
 msgid "Placement name: %1$s; Ads: %2$s"
 msgstr ""
 
@@ -1940,10 +1940,14 @@ msgid "You have successfully rolled back to a previous version of Advanced Ads."
 msgstr ""
 
 #. translators: %s is a URL.
-#: includes/admin/class-ajax.php:124
-#: includes/admin/class-ajax.php:277
-#: includes/admin/class-ajax.php:601
+#: includes/admin/class-ajax.php:125
+#: includes/admin/class-ajax.php:278
+#: includes/admin/class-ajax.php:609
 msgid "An error occurred. Please use <a href=\"%s\" target=\"_blank\">this form</a> to sign up."
+msgstr ""
+
+#: includes/admin/class-ajax.php:308
+msgid "The method is not allowed to render."
 msgstr ""
 
 #: includes/admin/class-assets.php:132
@@ -2424,27 +2428,27 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/admin/class-quick-bulk-edit.php:288
-#: views/admin/ads/submitbox-meta.php:21
+#: views/admin/ads/submitbox-meta.php:27
 msgid "Month"
 msgstr ""
 
 #: includes/admin/class-quick-bulk-edit.php:299
-#: views/admin/ads/submitbox-meta.php:34
+#: views/admin/ads/submitbox-meta.php:40
 msgid "Day"
 msgstr ""
 
 #: includes/admin/class-quick-bulk-edit.php:303
-#: views/admin/ads/submitbox-meta.php:35
+#: views/admin/ads/submitbox-meta.php:41
 msgid "Year"
 msgstr ""
 
 #: includes/admin/class-quick-bulk-edit.php:312
-#: views/admin/ads/submitbox-meta.php:36
+#: views/admin/ads/submitbox-meta.php:42
 msgid "Hour"
 msgstr ""
 
 #: includes/admin/class-quick-bulk-edit.php:316
-#: views/admin/ads/submitbox-meta.php:37
+#: views/admin/ads/submitbox-meta.php:43
 msgid "Minute"
 msgstr ""
 
@@ -3812,7 +3816,7 @@ msgid "custom"
 msgstr ""
 
 #. translators: %1$s is the opening link tag, %2$s is closing link tag
-#: includes/utilities/class-wordpress.php:396
+#: includes/utilities/class-wordpress.php:399
 msgid "This feature is deprecated. Please find the removal schedule %1$shere%2$s"
 msgstr ""
 
@@ -5047,19 +5051,19 @@ msgstr ""
 msgid "Stop Wizard"
 msgstr ""
 
-#: views/admin/ads/submitbox-meta.php:16
+#: views/admin/ads/submitbox-meta.php:22
 #: views/admin/quick-edit.php:24
 msgid "Set expiry date"
 msgstr ""
 
 #. translators: %1$s is the month number, %2$s is the month shortname.
-#: views/admin/ads/submitbox-meta.php:27
+#: views/admin/ads/submitbox-meta.php:33
 msgctxt "1: month number (01, 02, etc.), 2: month abbreviation"
 msgid "%1$s-%2$s"
 msgstr ""
 
 #. translators: %1$s month, %2$s day, %3$s year, %4$s hour, %5$s minute.
-#: views/admin/ads/submitbox-meta.php:45
+#: views/admin/ads/submitbox-meta.php:51
 msgctxt "order of expiry date fields 1: month, 2: day, 3: year, 4: hour, 5: minute"
 msgid "%1$s %2$s, %3$s @ %4$s %5$s"
 msgstr ""

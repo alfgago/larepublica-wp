@@ -1,45 +1,103 @@
 <?php
+function acf_get_group_values($post_id, $group_key)
+{
+    if (!function_exists('acf_get_fields') || !function_exists('get_field')) return [];
+    $fields = acf_get_fields($group_key);
+    if (!$fields || !is_array($fields)) return [];
+    $out = [];
+    foreach ($fields as $f) {
+        if (empty($f['name'])) continue;
+        $out[$f['name']] = get_field($f['name'], $post_id);
+    }
+    return $out;
+}
+function getForms($title)
+{
+  $forms = array();
 
-function getPage($request) {
+  $args = array(
+    'post_type' => 'wpcf7_contact_form',
+    'posts_per_page' => 1,
+    'post_status' => 'publish',
+    'title' => $title, 
+  );
+
+  $formsQuery = get_posts($args);
+
+
+  if (!empty($formsQuery)) {
+    $form = $formsQuery[0];
+    $formId = $form->ID;
+    $formTitle = $form->post_title;
+    $cf7 = WPCF7_ContactForm::get_instance($formId);
+    $fields = $cf7->scan_form_tags();
+
+    $forms[] = [
+      'id' => $formId,
+      'title' => $formTitle,
+      'fields' => $fields,
+    ];
+  }
+
+  return rest_ensure_response($forms);
+}
+function getPage($request)
+{
     $slug = $request->get_param('slug');
 
-    $pages = get_posts(array(
-        'name' => $slug,
+    $pages = get_posts([
+        'name'           => $slug,
         'posts_per_page' => 1,
-        'post_type' => 'page',
-        'post_status' => 'publish',
-    ));
+        'post_type'      => 'page',
+        'post_status'    => 'publish',
+    ]);
 
     if (empty($pages)) {
-        return new WP_Error('page_not_found', 'Page not found.', array('status' => 404));
+        return new WP_Error('page_not_found', 'Page not found.', ['status' => 404]);
     }
 
     $page = $pages[0];
 
-    $blocks = processPostBlocks($page->post_content);
+    $blocks     = processPostBlocks($page->post_content);
     $yoast_head = get_yoast_post_head($page->ID);
     $acf_fields = get_fields($page->ID);
 
     $response = [
-        'ID' => $page->ID,
-        'title' => $page->post_title,
-        'yoast' => $yoast_head,
+        'ID'     => $page->ID,
+        'title'  => $page->post_title,
+        'yoast'  => $yoast_head,
         'blocks' => $blocks,
     ];
 
-    if ($slug === 'inicio') {
-        $response['customFields'] = formatHomeACF($acf_fields);
-    } else {
-        $response['customFields'] = $acf_fields;
+    if ((int)$page->ID === 1256141) {
+        $response['recicla']  = acf_get_group_values($page->ID, 'group6906a0f653d5e');
+        $response['name']     = $page->post_title;
+        $response['date']     = get_the_date('Y-m-d', $page); 
+        $response['authors']  = function_exists('get_post_authors') ? get_post_authors($page) : [];
+        $response['form']     = getForms('Newsletter');
+        $thumb_id = get_post_thumbnail_id($page->ID);
+        
+        if ($thumb_id) {
+            $full = wp_get_attachment_image_src($thumb_id, 'full');
+            $response['thumbnail'] = $full ? $full[0] : null; // solo URL
+        } else {
+            $response['thumbnail'] = null;
+        }
     }
+
+    $response['customFields'] = ($slug === 'inicio' && function_exists('formatHomeACF'))
+        ? formatHomeACF($acf_fields)
+        : $acf_fields;
 
     return rest_ensure_response($response);
 }
 
-function formatHomeACF($acf_fields) {
+
+function formatHomeACF($acf_fields)
+{
     $formatted = [
         'featuredPost' => getPostDetailsWithAuthor($acf_fields['featuredPost']),
-        'secondSection' => getLastPostExcludingUltimaHora(4,$acf_fields['secondSection']),
+        'secondSection' => getLastPostExcludingUltimaHora(4, $acf_fields['secondSection']),
         'thirdSection' => processThirdSection($acf_fields['thirdSection']),
         'extraSection' => processSection($acf_fields['extraSection']),
         'fourthSection' => processSection($acf_fields['fourthSection']),
@@ -49,15 +107,17 @@ function formatHomeACF($acf_fields) {
     return $formatted;
 }
 
-function processSection($section) {
+function processSection($section)
+{
     $posts = [];
     $categoryPosts = [];
 
     // Verifica si la sección debe mostrar posts de una categoría o posts manuales
     if (isset($section['notas']['displayOption']) && $section['notas']['displayOption'] === 'category' && is_array($section['notas']['categoryPost'])) {
-        $posts = array_map('getLastPostByCategory', $section['notas']['categoryPost']);
+
+        $posts = getLastPostByCategory($section['notas']['categoryPost']);
     } elseif (isset($section['notas']['manualPost']) && is_array($section['notas']['manualPost'])) {
-        $posts = array_map(function($post) {
+        $posts = array_map(function ($post) {
             return getPostDetailsWithAuthor($post); // Asegúrate de obtener el objeto post correctamente
         }, $section['notas']['manualPost']);
     }
@@ -115,26 +175,34 @@ function processSection($section) {
     ];
 }
 
-function getLastPostByCategory($category_id) {
+function getLastPostByCategory($category_id)
+{
     $args = [
-        'posts_per_page' => 1,
-        'category' => $category_id,
-        'post_status' => 'publish'
+        'posts_per_page' => 4,
+        'category'       => $category_id,
+        'post_status'    => 'publish'
     ];
+
     $posts = get_posts($args);
 
     if (!empty($posts)) {
-        return getPostDetailsWithAuthor($posts[0]);
+        $result = [];
+        foreach ($posts as $post) {
+            $result[] = getPostDetailsWithAuthor($post);
+        }
+        return $result;
     }
+
     return [];
 }
 
-function getLastPostExcludingUltimaHora($count = 1,$section ) {
+function getLastPostExcludingUltimaHora($count = 1, $section)
+{
     // Slugs de las categorías a excluir
     $excluded_slugs = ['ultima-hora', 'ultima-hora-2', 'bbc-news-mundo', 'comunicados-digitales'];
 
     // Convertir slugs en IDs
-    $excluded_ids = array_filter(array_map(function($slug) {
+    $excluded_ids = array_filter(array_map(function ($slug) {
         $cat = get_category_by_slug($slug);
         return $cat ? $cat->term_id : null;
     }, $excluded_slugs));
@@ -148,18 +216,19 @@ function getLastPostExcludingUltimaHora($count = 1,$section ) {
     $posts = get_posts($args);
 
     if (!empty($posts)) {
-        
+
         return [
-        'title' => $section['titulo'] ?? '',
-        'urlTitle' => $section['url_title'] ?? '',
-        'posts' => array_map('getPostDetailsWithAuthor', $posts)
+            'title' => $section['titulo'] ?? '',
+            'urlTitle' => $section['url_title'] ?? '',
+            'posts' => array_map('getPostDetailsWithAuthor', $posts)
         ];
     }
 
     return [];
 }
 
-function processThirdSection($section) {
+function processThirdSection($section)
+{
     // Inicia con datos básicos de la sección
     $sectionData = [
         'habiltar_seleccionar_especial' =>  $section['habiltar_seleccionar_especial'],
@@ -184,9 +253,9 @@ function processThirdSection($section) {
     return $sectionData;
 }
 
-function getCategoryAcf($categoryId) {
+function getCategoryAcf($categoryId)
+{
     // Obtiene los Advanced Custom Fields para una categoría específica
     $acf = get_fields("category_" . $categoryId); // Asegúrate de que este prefijo coincide con cómo se almacenan los ACF de categorías
     return $acf;
 }
-

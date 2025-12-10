@@ -92,7 +92,7 @@ function fetchPostsData($query, $name) {
             if ( $name == 'Videos' ) {
               $posts_data[] = getVideoDetails(get_post());  
             } else {
-              $posts_data[] = getPostDetails(get_post());  
+              $posts_data[] = getPostDetailsWithAuthor(get_post());  
             }
             
         }

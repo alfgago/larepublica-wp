@@ -1,5 +1,15 @@
 <?php
 
+function cleanNbspRecursive($value) {
+    if (is_string($value)) {
+        return preg_replace('/&nbsp;+/u', ' ', $value);
+    } elseif (is_array($value)) {
+        return array_map('cleanNbspRecursive', $value);
+    }
+    return $value;
+}
+
+
 function get_yoast_post_head($post_id) {
     $data = [];
 
@@ -157,49 +167,46 @@ function getSelectedPost($post_id) {
 }
 
 function getPostDetails($post) {
-    // Thumbnail Data
     $thumbnail_id = get_post_thumbnail_id($post->ID);
-    $image_data = getImageData($thumbnail_id);
-    $acf_fields = get_fields($post->ID);
-    $categories = getPostCategories($post->ID);
+    $image_data   = getImageData($thumbnail_id);
+    $acf_fields   = get_fields($post->ID);
+    $categories   = getPostCategories($post->ID);
 
-    // Estructura del objeto node con los datos del post
     $post_details = [
-        'title' => $post->post_title,
-        'slug' => $post->post_name,
-        'featuredImage' => $image_data,
-        'excerpt' => get_the_excerpt($post->ID),
-        'date' => $post->post_date,
+        'title'        => $post->post_title,
+        'slug'         => $post->post_name,
+        'featuredImage'=> $image_data,
+        'excerpt'      => get_the_excerpt($post->ID),
+        'date'         => $post->post_date,
         'customFields' => $acf_fields,
-        'categories' => $categories
+        'categories'   => $categories
     ];
 
-    return $post_details;
+    // 🔥 limpieza global de &nbsp;
+    return cleanNbspRecursive($post_details);
 }
 
 function getPostDetailsWithAuthor($post) {
-    // Thumbnail Data
     $thumbnail_id = get_post_thumbnail_id($post->ID);
-    $image_data = getImageData($thumbnail_id);
-    $acf_fields = get_fields($post->ID);
-    $categories = getPostCategories($post->ID);
-    $author     = get_post_authors($post);
+    $image_data   = getImageData($thumbnail_id);
+    $acf_fields   = get_fields($post->ID);
+    $categories   = getPostCategories($post->ID);
+    $author       = get_post_authors($post);
     
-    // Estructura del objeto node con los datos del post
     $post_details = [
-        'title' => $post->post_title,
-        'slug' => $post->post_name,
-        'featuredImage' => $image_data,
-        'excerpt' => get_the_excerpt($post->ID),
-        'date' => $post->post_date,
+        'title'        => $post->post_title,
+        'slug'         => $post->post_name,
+        'featuredImage'=> $image_data,
+        'excerpt'      => get_the_excerpt($post->ID),
+        'date'         => $post->post_date,
         'customFields' => $acf_fields,
-        'categories' => $categories,
-        'authors' => $author
+        'categories'   => $categories,
+        'authors'      => $author
     ];
 
-    return $post_details;
+    // 🔥 limpieza global de &nbsp;
+    return cleanNbspRecursive($post_details);
 }
-
 
 function getPostCategories($postID) {
     // Obtiene las categorías del post
@@ -276,6 +283,9 @@ function processPostBlocks($post_content) {
         } else {
             $block['renderedHtml'] = renderBlockHtml($block);
         } 
+        
+        $block = cleanNbspRecursive($block);
+
         return $block;
     }, array_filter($blocks, function ($block) {
         return $block['blockName'] !== null;
